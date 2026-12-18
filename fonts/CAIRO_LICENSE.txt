@@ -1,0 +1,3 @@
+Cairo — Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo).
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Static instances 400/600/700/800 from Google Fonts.

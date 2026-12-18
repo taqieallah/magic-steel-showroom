@@ -1,7 +1,269 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>معرض ماجيك ستيل</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body>
-<header><strong>ماجيك ستيل <small>MAGIC STEEL</small></strong><nav><a href="#products">المعدات</a><a href="#projects">سابقة الأعمال</a><a href="#cart">الطلب (<span id="count">0</span>)</a></nav></header>
-<main><h1>معدات وتجهيزات المطاعم</h1><p>اختار المعدات وحدّد المقاسات عشان نجهّز لك عرض سعر.</p>
-<p id="loadStatus" role="status"></p><section id="products"><h2>المعدات</h2><input id="search" aria-label="بحث في المعدات" placeholder="ابحث باسم المعدة أو التصنيف"><div class="grid" id="catalog"></div></section>
-<section id="projects"><h2>سابقة الأعمال</h2><div class="grid" id="portfolio"></div></section>
-<section id="cart"><h2>طلب عرض سعر</h2><div id="lines"></div><form id="checkout"><label>الاسم<input name="name" autocomplete="name" required minlength="2" maxlength="120"></label><label>رقم الموبايل أو واتساب<input name="phone" type="tel" autocomplete="tel" required maxlength="24"></label><button>إرسال الطلب</button></form><p id="receipt" role="status"></p></section></main>
-<dialog><form id="configure"><h2 id="itemTitle"></h2><label>الكمية<input name="qty" type="number" value="1" required min="1" max="9999"></label><label>المقاس المطلوب بالسنتيمتر<input name="size" maxlength="200" placeholder="الطول × العرض × الارتفاع، أو اتركه لتأكيده معنا"></label><label>مواصفات إضافية<textarea name="specs" maxlength="1000"></textarea></label><button>إضافة للطلب</button><button class="secondary" type="button" id="cancel">إلغاء</button></form></dialog></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماجيك ستيل | تجهيز مطابخ المطاعم بالاستانلس</title>
+  <meta name="description" content="معدات وتجهيزات مطابخ مطاعم بالاستانلس تتصنع على مقاس مطبخك. تصفح المعدات وسابقة الأعمال وابعت طلبك وهنجهز لك عرض سعر.">
+  <meta name="theme-color" content="#22384B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ماجيك ستيل | تجهيز مطابخ المطاعم بالاستانلس">
+  <meta property="og:description" content="اختار المعدة وحدد المقاس والكمية، وهنجهز لك عرض سعر.">
+  <meta property="og:locale" content="ar_EG">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ماجيك ستيل | تجهيز مطابخ المطاعم بالاستانلس">
+  <meta name="twitter:description" content="معدات استانلس تتصنع على مقاس مطبخك. تصفح وابعت طلبك وهنجهز لك عرض سعر.">
+  <meta name="robots" content="index, follow">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ماجيك ستيل",
+    "alternateName": "Magic Steel",
+    "description": "تجهيز مطابخ المطاعم بالاستانلس: تصنيع معدات حسب المقاس وتنفيذ وتركيب.",
+    "telephone": "+201000675600",
+    "areaServed": "EG",
+    "knowsAbout": ["تجهيز مطابخ مطاعم", "معدات استانلس", "ثلاجات استانلس", "هود شفط", "ترابيزات تجهيز"]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322384B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%23E0B85A' text-anchor='middle'%3EMS%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ماجيك ستيل">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ماجيك ستيل — الرئيسية">
+        <span class="brand-mark" aria-hidden="true">MS</span>
+        <span class="brand-text">
+          <strong>ماجيك ستيل</strong>
+          <small dir="ltr">MAGIC STEEL</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#products">المعدات</a>
+        <a href="#projects">سابقة الأعمال</a>
+        <a href="#how">إزاي بنشتغل</a>
+      </nav>
+      <button class="install-button" id="installButton" type="button" hidden>
+        ثبّت التطبيق
+      </button>
+      <a class="cart-link" href="#cart">
+        طلبك
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">تجهيز مطابخ المطاعم بالاستانلس</p>
+          <h1>معدات تتصنّع<br>على مقاس مطبخك</h1>
+          <p class="hero-lead">اختار المعدة وحدّد المقاس والكمية والمواصفات اللي محتاجها، وابعت الطلب. هنتواصل معاك ونجهّز لك عرض سعر من غير ما تحتاج تزورنا.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#products">تصفح المعدات</a>
+            <a class="btn btn-ghost" href="#projects">شوف سابقة أعمالنا</a>
+          </div>
+          <ul class="hero-points">
+            <li>تصنيع حسب المقاس</li>
+            <li>تجهيز وتركيب</li>
+            <li>عرض سعر قبل التنفيذ</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-panel">
+            <span class="hero-panel-label">مطبخك يبدأ من هنا</span>
+            <svg viewBox="0 0 320 220" role="presentation">
+              <rect x="18" y="34" width="86" height="150" rx="8" class="steel-fill"/>
+              <line x1="18" y1="84" x2="104" y2="84" class="gold-line"/>
+              <line x1="90" y1="52" x2="90" y2="72" class="navy-line"/>
+              <line x1="90" y1="104" x2="90" y2="140" class="navy-line"/>
+              <path d="M132 78 L176 28 H224 L268 78 Z" class="steel-fill"/>
+              <line x1="124" y1="88" x2="276" y2="88" class="gold-line"/>
+              <rect x="132" y="118" width="144" height="12" rx="4" class="steel-fill"/>
+              <line x1="148" y1="130" x2="148" y2="184" class="navy-line"/>
+              <line x1="260" y1="130" x2="260" y2="184" class="navy-line"/>
+              <line x1="148" y1="162" x2="260" y2="162" class="gold-line"/>
+              <circle cx="176" cy="112" r="7" class="gold-fill"/>
+              <circle cx="204" cy="112" r="7" class="gold-fill"/>
+              <circle cx="232" cy="112" r="7" class="gold-fill"/>
+            </svg>
+            <span class="hero-panel-size" dir="ltr">180 x 70 x 90</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow-dark">المعدات</p>
+            <h2>اختار اللي يناسب مطبخك</h2>
+          </div>
+          <p class="section-note">الأسعار بتتحدد حسب المقاس والمواصفات، عشان كده بنبعتها في عرض سعر مخصوص لطلبك.</p>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span class="sr-only">ابحث في المعدات</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+            <input id="searchInput" type="search" placeholder="ابحث باسم المعدة أو التصنيف…" autocomplete="off">
+            <button id="clearSearch" class="clear-search" type="button" hidden aria-label="مسح البحث">×</button>
+          </label>
+          <div class="chips" id="categoryChips" role="group" aria-label="تصنيفات المعدات"></div>
+        </div>
+
+        <p class="results-line" id="resultsLine" aria-live="polite"></p>
+        <div class="grid" id="productGrid"></div>
+        <div class="empty" id="productEmpty" hidden>
+          <h3>لسه بنجهّز قائمة المعدات</h3>
+          <p id="productEmptyText">المنتجات هتظهر هنا قريب. لو محتاج تجهيز معين، كلمنا وهنساعدك.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow-dark">سابقة الأعمال</p>
+            <h2>مطابخ نفذناها قبل كده</h2>
+          </div>
+          <p class="section-note">أمثلة من تجهيزات حقيقية، عشان تتخيل مطبخك قبل ما نبدأ.</p>
+        </div>
+        <div class="grid" id="projectGrid"></div>
+        <div class="empty" id="projectEmpty" hidden>
+          <h3>صور المشاريع جاية قريب</h3>
+          <p>بنجهّز صور من شغلنا السابق وننشرها هنا.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow-dark">إزاي بنشتغل</p>
+            <h2>من الطلب للتركيب في 4 خطوات</h2>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><span>1</span><h3>ابعت الطلب</h3><p>اختار المعدات والمقاسات والكميات من الصفحة دي.</p></li>
+          <li><span>2</span><h3>نتواصل معاك</h3><p>نراجع المقاسات والمواصفات ونسأل عن أي تفاصيل ناقصة.</p></li>
+          <li><span>3</span><h3>عرض السعر</h3><p>توصلك التكلفة وشروط التنفيذ قبل ما نبدأ أي شغل.</p></li>
+          <li><span>4</span><h3>تنفيذ وتركيب</h3><p>نصنّع ونركّب ونسلّم المطبخ جاهز للتشغيل.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-cart" id="cart">
+      <div class="wrap cart-layout">
+        <div>
+          <p class="eyebrow eyebrow-dark">طلبك</p>
+          <h2>راجع طلبك وابعهولنا</h2>
+          <p class="section-note">تقدر تعدّل الكمية والمقاس والمواصفات لأي بند قبل الإرسال. الطلب محفوظ في متصفحك لحد ما تبعته.</p>
+          <div id="cartItems" class="cart-items"></div>
+          <div class="empty empty-cart" id="cartEmpty">
+            <h3>طلبك فاضي لسه</h3>
+            <p>اختار معدة من فوق واضغط «اختيار المقاس والكمية» عشان تضيفها هنا.</p>
+            <a class="btn btn-navy" href="#products">تصفح المعدات</a>
+          </div>
+        </div>
+
+        <form class="checkout" id="checkoutForm" novalidate>
+          <h3>بيانات التواصل</h3>
+          <label>
+            الاسم
+            <input id="customerName" name="name" type="text" autocomplete="name" placeholder="اسمك أو اسم المطعم" required>
+          </label>
+          <label>
+            رقم الموبايل / واتساب
+            <input id="customerPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+          </label>
+          <p class="privacy">هنستخدم رقمك للتواصل بخصوص طلبك وعرض السعر بس.</p>
+          <label class="honeypot" aria-hidden="true">
+            سيب الخانة دي فاضية
+            <input id="companyWebsite" name="company_website" type="text" tabindex="-1" autocomplete="off">
+          </label>
+          <div id="turnstileBox"></div>
+          <button class="btn btn-gold btn-block" id="submitButton" type="submit">ابعت الطلب</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+          <div class="success-panel" id="successPanel" hidden>
+            <h4>وصلنا طلبك ✓</h4>
+            <p id="successSummary"></p>
+            <p>رقم المرجع: <strong id="successReference" dir="ltr"></strong></p>
+            <div class="success-actions">
+              <a class="btn btn-navy" id="whatsappButton" href="#" target="_blank" rel="noopener" hidden>أكّد على واتساب</a>
+              <button class="btn btn-navy" id="copyReference" type="button">انسخ رقم المرجع</button>
+              <a class="btn btn-gold" href="#products">اطلب حاجة تانية</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="brand brand-footer">
+        <span class="brand-mark" aria-hidden="true">MS</span>
+        <span class="brand-text">
+          <strong>ماجيك ستيل</strong>
+          <small dir="ltr">MAGIC STEEL</small>
+        </span>
+      </div>
+      <p>تجهيز مطابخ المطاعم بالاستانلس — تصنيع حسب المقاس وتنفيذ وتركيب.</p>
+      <nav aria-label="روابط التذييل">
+        <a href="#products">المعدات</a>
+        <a href="#projects">سابقة الأعمال</a>
+        <a href="#cart">طلبك</a>
+        <a href="https://wa.me/201000675600" target="_blank" rel="noopener">واتساب <span dir="ltr">+20 100 067 5600</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="إغلاق">×</button>
+    <div class="dialog-media" id="detailMedia"></div>
+    <div class="dialog-thumbs" id="detailThumbs" hidden></div>
+    <div class="dialog-body">
+      <p class="card-category" id="detailCategory"></p>
+      <h2 id="detailTitle"></h2>
+      <p class="dialog-description" id="detailDescription"></p>
+      <form id="configureForm" class="configure" novalidate>
+        <div class="configure-row">
+          <label>
+            الكمية
+            <span class="qty-control">
+              <button type="button" id="qtyMinus" aria-label="تقليل الكمية">−</button>
+              <input id="qtyInput" type="number" min="1" max="9999" value="1" inputmode="numeric">
+              <button type="button" id="qtyPlus" aria-label="زيادة الكمية">+</button>
+            </span>
+          </label>
+          <label>
+            المقاس المطلوب
+            <input id="sizeInput" type="text" placeholder="مثال: 180x70x90 سم" maxlength="120">
+          </label>
+        </div>
+        <label>
+          مواصفات إضافية
+          <textarea id="specsInput" rows="3" maxlength="500" placeholder="أي تفاصيل تانية: خامة، سماكة، إضافات، مكان التركيب…"></textarea>
+        </label>
+        <button class="btn btn-gold btn-block" type="submit">ضيف للطلب</button>
+        <p class="form-status" id="configureStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
